@@ -1,0 +1,28 @@
+﻿@model Personal_ExpenseTracker.Models.DisplayCls
+
+<h2>Expense Tracker</h2>
+
+<p>Total Income: @Model.TotalIncome</p>
+<p>Total Expense: @Model.TotalExpense</p>
+<p>Balance: @Model.Balance</p>
+
+@* <a asp-controller="Category" asp-action="Category_Pageload"
+class="btn btn-primary">Add Category</a> *@
+
+@if (TempData["Successmsg"] != null)
+{
+    <script>
+        window.onload = function () {
+            alert('@TempData["Successmsg"]');
+        };
+    </script>
+}
+
+@if (TempData["Errormsg"] != null)
+{
+    <script>
+        window.onload = function () {
+            alert('@TempData["Errorsg"]');
+        };
+    </script>
+}

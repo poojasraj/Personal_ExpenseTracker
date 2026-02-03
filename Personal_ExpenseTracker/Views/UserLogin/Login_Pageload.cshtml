@@ -1,0 +1,48 @@
+﻿@model Personal_ExpenseTracker.Models.LoginCls
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card shadow-lg">
+                <div class="card-header text-center bg-primary text-white">
+                    <h4>Login</h4>
+                </div>
+
+                <div class="card-body">
+                    <form asp-action="Login_Click" class="form-horizontal">
+                        <div class="form-group">
+                            <label class="control-label">Username</label>
+                            <input asp-for="Username" id="txt1" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label">Password</label>
+                            <input asp-for="Password" id="txt2" class="form-control" />
+                        </div>
+                        <div class="d-grid">
+                            <input type="submit" value="Login" class="btn btn-danger" />
+                        </div>
+                        <div class="text-center mt-3">
+                            <span>Don’t have an account?</span>
+                            <a asp-controller="User" asp-action="Register" class="fw-bold">
+                                Register
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@* @{
+    if(TempData["loginmsg"] != null)
+    {
+        <script>
+        alert('@TempData["loginmsg"]');
+        document.getElementById("txt1").value = "";
+        document.getElementById("txt2").value = "";
+        </script>
+    } *@
+}

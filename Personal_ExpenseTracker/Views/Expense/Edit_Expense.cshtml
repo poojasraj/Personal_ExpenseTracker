@@ -1,0 +1,52 @@
+﻿@model Personal_ExpenseTracker.Models.ExpenseViewModel
+
+<h2>Edit Expenses</h2>
+
+<form asp-action="UpdateExpense" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Expense.Expense_Id" />
+
+    <div>
+        <label>Category</label>
+        <select asp-for="Expense.Category_Id"
+                asp-items="@(new SelectList(Model.CategoryList, "Category_Id", "CategoryName"))"
+                class="form-control">
+            <option value="">--Select Category--</option>
+        </select>
+        <span asp-validation-for="Expense.Category_Id" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Amount</label>
+        <input asp-for="Expense.Amount" class="form-control" />
+        <span asp-validation-for="Expense.Amount" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Description</label>
+        <textarea asp-for="Expense.Description" class="form-control"></textarea>
+        <span asp-validation-for="Expense.Description" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Date</label>
+        <input type="date" asp-for="Expense.ExpenseDate" class="form-control" />
+        <span asp-validation-for="Expense.ExpenseDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="Update" class="btn btn-success" />
+        <a asp-action="ExpenseList_Pageload" class="btn btn-secondary">Cancel</a>
+
+    </div>
+
+</form>
+
+@if (TempData["exp_msg"] != null)
+{
+    <script>
+        window.onload = function () {
+            alert('@TempData["exp_msg"]');
+        };
+    </script>
+}
